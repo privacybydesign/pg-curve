@@ -84,7 +84,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [thumbv6m-none-eabi, wasm32-unknown-unknown, wasm32-wasi]
+        # wasm32-wasip1 is what wasm32-wasi is called from Rust 1.84 on; the old
+        # name is gone from the 1.85 toolchain rust-toolchain.toml pins.
+        target: [thumbv6m-none-eabi, wasm32-unknown-unknown, wasm32-wasip1]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
