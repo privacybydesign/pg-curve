@@ -31,6 +31,11 @@
 #![allow(clippy::bool_assert_comparison)]
 #![allow(clippy::identity_op)]
 #![allow(clippy::needless_borrows_for_generic_args)]
+// The same, surfaced by the move to the 1.85 toolchain that `ff`/`group` 0.14
+// and `rand_core` 0.10 require.
+#![allow(clippy::needless_lifetimes)]
+#![allow(clippy::precedence)]
+#![allow(clippy::manual_div_ceil)]
 // The digest 0.9 dependency uses generic_array 0.14 which is deprecated
 // in favor of generic_array 1.x. Upgrading requires bumping digest to 0.10+.
 #![allow(deprecated)]

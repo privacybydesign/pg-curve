@@ -1,5 +1,24 @@
 # Unreleased
 
+# pg-curve 0.3.0
+
+The entries below this one are upstream `bls12_381`'s, up to the 0.8.0 this
+fork was taken from. This one is the fork's own.
+
+## Changed
+- MSRV bumped to `1.85.0`, which `ff 0.14`, `group 0.14`, `pairing 0.24` and
+  `rand_core 0.10` require.
+- Bumped dependencies to `ff 0.14`, `group 0.14`, `pairing 0.24`,
+  `rand_core 0.10`, following what upstream `bls12_381 0.9` did for the same
+  move:
+  - `Field::random` and `Group::random` now take `&mut R` where `R: Rng`, and
+    are provided by the traits. The implementations are `try_random`, which
+    takes any `TryRng`.
+  - `Curve::AffineRepr` is `Curve::Affine`, `PrimeCurve` has no associated
+    type, and `G1Affine`/`G2Affine` implement `CurveAffine`, which
+    `PrimeCurveAffine` is now a marker over.
+- No arithmetic and no encoding changed.
+
 # 0.8.0
 ## Changed
 - Bumped dependencies to `ff 0.13`, `group 0.13`, `pairing 0.23`.
